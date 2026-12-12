@@ -1,41 +1,24 @@
-# Greymatter Buildcon LLP — redesigned site
+# Greymatter Buildcon LLP website
 
-A self-contained static website (HTML + CSS + vanilla JS). No build step, no dependencies.
+Static site for https://www.greymatterarchitects.com/. No build step. Vercel publishes every push to `main`.
 
-Open `index.html` directly, or serve this folder with any static file server:
+Run it locally from any static server (the scripts are modules, so opening the file directly will not work):
 
 ```powershell
-cd "C:\Users\ADMIN\Documents\Default Project\greymatter-site"
-npx serve -l 4173
+python -m http.server 4173
 ```
 
-## Contents
+## Where things are
 
-- All 10 projects, all 4 team members, all 6 services, the 7-step journey, vision/mission and contact details are preserved from the original site.
-- All 17 original image assets are copied into `assets/` unchanged.
-- New UI: editorial architecture-studio art direction, improved hero, sticky responsive header with mobile menu, project category filters, project detail dialog, expandable services, scroll reveals, active navigation, accessible enquiry form and back-to-top control.
+- `index.html`: all text, projects, team, SEO tags and structured data. Each project is one `<li>` in the `#index` list; add or edit a project there.
+- `site.css`: styles, with the day and night colours at the top.
+- `js/site.js`: scrolling, project panel, services drum, journey dial, enquiry form.
+- `js/scene.js`: the WebGL spiral and the crystal. `js/gem.js` is the crystal traced from the logo. `js/art.js` draws the project cards.
+- `vendor/three.module.min.js`: three.js r170.
+- `choosing-an-architect-in-hyderabad.html`: the guide page, which still uses `styles.css`.
 
-## Verification performed
+Keep the `google-site-verification` tag in the `<head>`.
 
-- Original live site: all 17 assets returned HTTP 200, no console errors; Lighthouse found form-label and list-markup accessibility issues (fixed here).
-- Original site had conflicting statistics ("50+ / 1678 / 2 states" vs "60+ / 2016 / 3 states"); this site uses the consistent 60+ / 2016 / 3 figures.
-- New site: JS syntax checked, all local references and ARIA/label targets resolved, tags and CSS balanced.
-- Rendered in Chromium: zero console errors, 18/18 images loaded, no horizontal overflow, all form inputs labeled, filters/modal/accordion/form validation exercised successfully.
+The enquiry form prepares an email to greymatterarchitects@gmail.com in the visitor's own mail app. Nothing is sent to or stored on a server.
 
-## SEO
-
-Optimised for "best architects in Hyderabad" and "best architects near Hyderabad":
-
-- Keyword-focused title, meta description, headings, image alt text and a visible FAQ section.
-- `ProfessionalService`, `WebSite` and `FAQPage` JSON-LD structured data with Hyderabad/Telangana location and service areas.
-- `robots.txt` and `sitemap.xml`; consistent name, address and email across the page and structured data.
-- Google Search Console verification is handled by the `google-site-verification` meta tag in `index.html`; keep it in the `<head>` permanently.
-- Lighthouse on the local preview: SEO 100, Accessibility 100, Best Practices 100.
-
-**Before deploying to a custom domain**, update the canonical URL and Open Graph URL in `index.html`, plus the URLs in `sitemap.xml` and `robots.txt` (currently set to the GitHub Pages URL).
-
-No one can guarantee a number-one Google ranking. Rankings depend on factors outside this code, including a verified Google Business Profile, customer reviews, local citations/backlinks, crawlability after deployment and ongoing content. Submit the sitemap in Google Search Console once the site is live.
-
-## Note on the enquiry form
-
-The form validates input and prepares a prefilled email to `greymatterarchitects@gmail.com`. It does not send data to a server or store anything, so no backend configuration is required.
+The previous design is saved under the git tag `site-before-crystal-redesign`.
