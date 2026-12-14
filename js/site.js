@@ -24,7 +24,7 @@ const cap = $('.cap'), meter = $('.meter'), barFill = $('.bar i'), intro = $('.i
 const follow = $('.follow'), layer = $('.case'), slot = $('.slot'), panel = $('.panel');
 const index = $('#index'), menu = $('#menu'), btnIndex = $('#btn-index'), btnMenu = $('#btn-menu'), btnTheme = $('.theme');
 
-// Positions run from −1 (the opening statement) through 0…LAST (one per project).
+// Positions run from -1 (the opening statement) through 0.LAST (one per project).
 const S = {
   target: -1, disp: -1, v: 0, warp: 0, spin: 0, time: 0, openAmt: 0, exit: 0, scroll: 0, light: isNight() ? 0 : 1,
   px: 0, py: 0, lookX: 0, lookY: 0, cx: 0, cy: 0, fx: 0, fy: 0,
@@ -37,7 +37,7 @@ let gl = null, glFailed = false;
 const roll = $('.roll > div'), metaStack = $('.meta'), nameStack = $('.names'), ticks = $('.ticks');
 C.forEach((c, i) => {
   roll.insertAdjacentHTML('beforeend', `<span>${pad(i + 1)}</span>`);
-  metaStack.insertAdjacentHTML('beforeend', `<p>${c.type} · ${c.status} · ${c.year}</p>`);
+  metaStack.insertAdjacentHTML('beforeend', `<p>${c.type} � ${c.status} � ${c.year}</p>`);
   nameStack.insertAdjacentHTML('beforeend', `<h2 style="--c:${c.color}"><i></i>${c.name}</h2>`);
   ticks.insertAdjacentHTML('beforeend', `<button class="tick" type="button" style="--c:${c.color}" aria-label="${c.name}"><span aria-hidden="true">${c.name}</span></button>`);
   const li = list.children[i];
@@ -178,6 +178,7 @@ function openCase(i) {
   const first = S.open < 0, c = C[i];
   if (!first) fly(S.open, 0);
   S.open = i;
+  $('#ask').href = 'request-a-quote.html?' + new URLSearchParams({ project: c.name });
   setMenu(false); setIndex(false);
   goTo(i, true);
   fly(i, 1);
@@ -224,45 +225,6 @@ layer.addEventListener('click', e => {
   closeCase();
 });
 
-/* ============================================================ enquiry form */
-const form = $('#enquiry'), field = form.elements, done = $('.done', form);
-let autofill = '';
-function enquire({ type, message }) {
-  if (type) field.type.value = type;
-  if (message && (!field.message.value.trim() || field.message.value === autofill)) field.message.value = autofill = message;
-  $('#contact').scrollIntoView({ behavior: smooth() });
-  field.name.focus({ preventScroll: true });
-}
-$('#ask').addEventListener('click', () => {
-  const c = C[S.open];
-  closeCase(); clearTimeout(snapT);
-  enquire({ message: `I saw ${c.name} (${c.place}) and would like to discuss a similar project.` });
-});
-const rules = {
-  name: v => v ? '' : 'Please add your name.',
-  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Please add an email address we can reply to.',
-  message: v => v ? '' : 'Please tell us a little about the project.',
-};
-function check(k) {
-  const msg = rules[k](field[k].value.trim());
-  $(`#e-${k}`).textContent = msg;
-  if (msg) field[k].setAttribute('aria-invalid', 'true'); else field[k].removeAttribute('aria-invalid');
-  return !msg;
-}
-Object.keys(rules).forEach(k => field[k].addEventListener('input', () => { if (field[k].hasAttribute('aria-invalid')) check(k); }));
-form.addEventListener('submit', e => {
-  e.preventDefault();
-  const bad = Object.keys(rules).filter(k => !check(k));
-  if (bad.length) { done.hidden = true; field[bad[0]].focus(); return; }
-  const v = k => field[k].value.trim();
-  const body = [`Name: ${v('name')}`, `Email: ${v('email')}`];
-  if (v('company')) body.push(`Company: ${v('company')}`);
-  body.push(`Project type: ${v('type') || 'Not sure yet'}`, '', v('message'));
-  const url = `mailto:${EMAIL}?subject=${encodeURIComponent(`Project enquiry from ${v('name')}`)}&body=${encodeURIComponent(body.join('\n'))}`;
-  $('a', done).href = url; done.hidden = false;
-  location.href = url;
-});
-
 /* ============================================================ services prism */
 const runs = [];
 function makeRun(el, n, apply) {
@@ -290,8 +252,11 @@ function stepRuns(dt) {
   faces.forEach((f, i) => {
     f.style.transform = `rotateY(${i * 60}deg) translateZ(calc(var(--w) * .866))`;
     const name = $('h3', f).textContent;
-    f.insertAdjacentHTML('beforeend', '<button type="button">Discuss this service</button>');
-    $('button', f).addEventListener('click', () => enquire({ type: name }));
+    const link = document.createElement('a');
+    link.className = 'btn';
+    link.href = 'request-a-quote.html?' + new URLSearchParams({ service: name });
+    link.textContent = 'Request a Quote';
+    f.append(link);
     ul.insertAdjacentHTML('beforeend', '<li><button type="button"></button></li>');
     const b = ul.lastElementChild.firstElementChild;
     b.textContent = name; b.addEventListener('click', () => go(i));

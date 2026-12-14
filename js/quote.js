@@ -1,4 +1,24 @@
 const form = document.getElementById('quote');
+
+const params = new URLSearchParams(location.search);
+const service = params.get('service');
+const project = params.get('project');
+const serviceTypes = new Map([
+  ['Architecture & Design', 'Architecture & Design'],
+  ['Civil Construction', 'Construction'],
+  ['Pre-Engineered Buildings', 'Construction'],
+  ['Project Management Consultancy', 'Project Management'],
+  ['Interior Design & Execution', 'Interiors'],
+  ['Master Planning', 'Architecture & Design'],
+]);
+if (serviceTypes.has(service)) {
+  form.elements.type.value = serviceTypes.get(service);
+  form.elements.details.value = 'I am interested in ' + service + '.';
+}
+if (project) {
+  form.elements.details.value = 'I would like to discuss a project similar to ' + project.slice(0, 120) + '.';
+}
+
 const brief = document.getElementById('brief');
 const contact = document.getElementById('contact');
 const progress = document.getElementById('progress');
@@ -31,7 +51,7 @@ form.addEventListener('submit', async (event) => {
   if (!validSection(contact)) return;
   error.textContent = '';
   send.disabled = true;
-  send.textContent = 'Sending…';
+  send.textContent = 'Sending.';
   const fields = Object.fromEntries(new FormData(form));
   fields.consent = form.elements.consent.checked;
   try {
