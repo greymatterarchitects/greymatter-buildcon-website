@@ -40,10 +40,10 @@ function showContact(open) {
   (open ? contact : brief).querySelector('h2').focus();
 }
 
-document.getElementById('next').addEventListener('click', () => {
+form.querySelector('#quote-next').addEventListener('click', () => {
   if (validSection(brief)) showContact(true);
 });
-document.getElementById('back').addEventListener('click', () => showContact(false));
+form.querySelector('#quote-back').addEventListener('click', () => showContact(false));
 form.noValidate = true;
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
