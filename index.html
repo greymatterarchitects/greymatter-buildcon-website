@@ -39,6 +39,8 @@
 d.documentElement.dataset.theme=t;d.documentElement.classList.add('js');
 d.querySelector('meta[name=theme-color]').content=t==='night'?'#14181b':'#d3d8d9'})(document);
 </script>
+<link rel="stylesheet" href="quote-inline.css">
+<script defer src="js/quote.js?v=inline"></script>
 </head>
 <body>
 <a class="skip" href="#studio">Skip the project tour</a>
@@ -57,11 +59,11 @@ d.querySelector('meta[name=theme-color]').content=t==='night'?'#14181b':'#d3d8d9
       </svg>
     </button>
     <button class="pill" id="btn-index" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="index">Projects<sup>10</sup></button>
-    <a class="pill solid start" href="request-a-quote.html">Request a Quote</a>
+    <a class="pill solid start" href="#contact">Request a Quote</a>
     <button class="pill" id="btn-menu" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">Menu</button>
     <div class="pop" id="menu" role="dialog" aria-label="Menu">
       <nav aria-label="Menu">
-        <a href="#studio">Studio</a><a href="#services">Services</a><a href="#journey">Journey</a><a href="#team">Team</a><a href="#faq">FAQ</a><a href="request-a-quote.html">Request a Quote</a>
+        <a href="#studio">Studio</a><a href="#services">Services</a><a href="#journey">Journey</a><a href="#team">Team</a><a href="#faq">FAQ</a><a href="#contact">Request a Quote</a>
       </nav>
       <button class="copy" type="button" aria-label="Copy greymatterarchitects@gmail.com">
         <span>greymatterarchitects@gmail.com</span>
@@ -83,7 +85,7 @@ d.querySelector('meta[name=theme-color]').content=t==='night'?'#14181b':'#d3d8d9
       <p class="est">Greymatter Buildcon LLP, since 2016</p>
       <h1>Architects in Hyderabad for design and construction.</h1>
       <p class="lede">Institutional, hospitality, civic and infrastructure projects across Andhra Pradesh, Telangana and Tamil Nadu.</p>
-      <p class="cta"><button class="btn" id="see" type="button">See the work</button><a class="btn ghost" href="request-a-quote.html">Request a Quote</a></p>
+      <p class="cta"><button class="btn" id="see" type="button">See the work</button><a class="btn ghost" href="#contact">Request a Quote</a></p>
     </div>
 
     <div class="cap" role="region" aria-label="Current project">
@@ -104,7 +106,7 @@ d.querySelector('meta[name=theme-color]').content=t==='night'?'#14181b':'#d3d8d9
         <div class="stats" style="--i:4"><div><b></b><span>Year</span></div><div><b></b><span>Status</span></div></div>
         <dl class="facts" style="--i:5"><div><dt>Type</dt><dd></dd></div><div><dt>Location</dt><dd></dd></div></dl>
         <div class="acts" style="--i:6">
-          <a class="btn" id="ask" href="request-a-quote.html">Request a Quote</a>
+          <a class="btn" id="ask" href="#contact">Request a Quote</a>
           <button class="pill rnd" id="prev" type="button" aria-label="Previous project"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4.5L6.5 10l5.5 5.5"/></svg></button>
           <button class="pill rnd" id="next" type="button" aria-label="Next project"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4.5l5.5 5.5L8 15.5"/></svg></button>
         </div>
@@ -303,7 +305,7 @@ d.querySelector('meta[name=theme-color]').content=t==='night'?'#14181b':'#d3d8d9
     <details><summary>Which architects near Hyderabad handle institutional and civic projects?</summary><p>Greymatter works on institutional campuses, convention centres, civic buildings and lakefront infrastructure across Hyderabad and nearby regions, including the Tribal Engineering College at Kurupam and the High Court of Telangana proposal.</p></details>
     <details><summary>Do you offer construction and project management as well as architecture?</summary><p>Yes. Services include architecture and design, civil construction, pre-engineered buildings, project management consultancy, interior design and execution, and master planning.</p></details>
     <details><summary>Which areas does Greymatter serve?</summary><p>Hyderabad, Andhra Pradesh, Telangana and Tamil Nadu, with projects in Vijayawada, Chennai, Kurupam and across Telangana.</p></details>
-    <details><summary>How do I start a project with Greymatter?</summary><p><a class="u" href="request-a-quote.html">Request a quote</a> or email <a class="u" href="mailto:greymatterarchitects@gmail.com">greymatterarchitects@gmail.com</a> with your site, scope and timeline.</p></details>
+    <details><summary>How do I start a project with Greymatter?</summary><p><a class="u" href="#contact">Request a quote</a> or email <a class="u" href="mailto:greymatterarchitects@gmail.com">greymatterarchitects@gmail.com</a> with your site, scope and timeline.</p></details>
   </div>
 </section>
 
@@ -314,10 +316,32 @@ d.querySelector('meta[name=theme-color]').content=t==='night'?'#14181b':'#d3d8d9
     <p class="lead rise">Tell us the site, the scope and the timeline. Or write to <a class="u" href="mailto:greymatterarchitects@gmail.com">greymatterarchitects@gmail.com</a>.</p>
     <div class="gem-slot" aria-hidden="true"></div>
   </div>
-  <div class="rise">
-    <p class="lead">Share your project location, timeline and scope so we can discuss an estimate.</p>
-    <p class="cta"><a class="btn" href="request-a-quote.html">Request a Quote</a></p>
-  </div>
+  <section class="quote-inline" aria-label="Quote enquiry">
+    <form id="quote" action="/api/quote" method="post">
+      <p class="steps" id="progress" aria-live="polite">Step 1 of 2</p>
+      <div id="brief">
+        <h2 tabindex="-1">Your project</h2>
+        <label>What are you planning?<select name="type" required><option value="">Select a service</option><option>Architecture &amp; Design</option><option>Interiors</option><option>Construction</option><option>Design &amp; Build</option><option>Project Management</option><option>Other</option></select></label>
+        <label>Project location<input name="location" placeholder="Locality, city" required minlength="2" maxlength="120"></label>
+        <label>When do you want to start?<select name="timeline" required><option value="">Select a timeline</option><option>Within 1 month</option><option>1-3 months</option><option>3-6 months</option><option>Exploring</option></select></label>
+        <label>Estimated project budget <small>Optional</small><select name="budget"><option value="">Select a budget range</option><option>Under ?25 lakh</option><option>?25-50 lakh</option><option>?50 lakh-?1 crore</option><option>?1-3 crore</option><option>Above ?3 crore</option><option>Yet to decide</option></select></label>
+        <label>Anything else we should know? <small>Optional</small><textarea name="details" rows="2" maxlength="1200" placeholder="Property type, approximate area or scope"></textarea></label>
+        <button type="button" id="next">Continue</button>
+      </div>
+      <div id="quote-contact" hidden>
+        <h2 tabindex="-1">Your contact details</h2>
+        <label>Full name<input name="name" autocomplete="name" required minlength="2" maxlength="100"></label>
+        <label>Mobile number<input name="phone" type="tel" autocomplete="tel" required maxlength="22" placeholder="+91"></label>
+        <label>Email <small>Optional</small><input name="email" type="email" autocomplete="email" maxlength="160"></label>
+        <div hidden><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label class="consent"><input type="checkbox" name="consent" required><span>I agree that Greymatter can use these details to respond to my quote enquiry.</span></label>
+        <div class="actions"><button type="button" class="back" id="back">Back</button><button type="submit">Send quote request</button></div>
+        <p id="error" role="alert"></p>
+      </div>
+    </form>
+    <div id="confirmation" hidden><h2 tabindex="-1">Quote request received</h2><p>Thank you. The Greymatter team will use the details you provided to get in touch.</p><p id="reference"></p><a href="projects/">Explore our projects</a></div>
+    <noscript><p>Email your project brief to <a href="mailto:greymatterarchitects@gmail.com">greymatterarchitects@gmail.com</a>.</p></noscript>
+  </section>
 </section>
 </main>
 
@@ -331,6 +355,6 @@ d.querySelector('meta[name=theme-color]').content=t==='night'?'#14181b':'#d3d8d9
 </footer>
 
 <div class="follow" aria-hidden="true"><div><i></i><span></span><em>View</em></div></div>
-<script type="module" src="js/site.js?v=quote-ctas"></script>
+<script type="module" src="js/site.js?v=quote-inline"></script>
 </body>
 </html>

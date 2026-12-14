@@ -1,0 +1,14 @@
+#contact{scroll-margin-top:78px}
+.quote-inline{min-width:0;padding:clamp(18px,3vw,42px);border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--fg)}
+.quote-inline [hidden]{display:none!important}
+.quote-inline h2{margin:4px 0 18px;font-size:clamp(24px,3vw,38px);line-height:1.1}
+.quote-inline .steps{font-size:14px;color:var(--soft)}
+.quote-inline label{display:block;margin-bottom:12px;font-weight:600}
+.quote-inline small{margin-left:5px;font-weight:400;color:var(--soft)}
+.quote-inline input:not([type=checkbox]),.quote-inline select,.quote-inline textarea{display:block;width:100%;padding:9px 11px;margin-top:4px;border:1px solid var(--mute);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-weight:400}
+.quote-inline button{border:1px solid var(--fg);border-radius:999px;background:var(--fg);color:var(--bg);padding:8px 16px;font-weight:650}
+.quote-inline button.back{background:transparent;color:var(--fg)}
+.quote-inline button:disabled{opacity:.65}
+.quote-inline .consent,.quote-inline .actions{display:flex;align-items:flex-start;gap:10px}
+.quote-inline .consent input{margin-top:5px}
+.quote-inline #error:not(:empty){margin-top:8px}

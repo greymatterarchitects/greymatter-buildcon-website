@@ -11,16 +11,20 @@ const serviceTypes = new Map([
   ['Interior Design & Execution', 'Interiors'],
   ['Master Planning', 'Architecture & Design'],
 ]);
-if (serviceTypes.has(service)) {
-  form.elements.type.value = serviceTypes.get(service);
-  form.elements.details.value = 'I am interested in ' + service + '.';
+function addContext(serviceName, projectName) {
+  const type = serviceTypes.get(serviceName);
+  if (type && !form.elements.type.value) form.elements.type.value = type;
+  if (form.elements.details.value.trim()) return;
+  if (projectName) form.elements.details.value = 'I would like to discuss a project similar to ' + projectName.slice(0, 120) + '.';
+  else if (type) form.elements.details.value = 'I am interested in ' + serviceName + '.';
 }
-if (project) {
-  form.elements.details.value = 'I would like to discuss a project similar to ' + project.slice(0, 120) + '.';
-}
-
+addContext(service, project);
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href="#contact"][data-project], a[href="#contact"][data-service]');
+  if (link) addContext(link.dataset.service, link.dataset.project);
+});
 const brief = document.getElementById('brief');
-const contact = document.getElementById('contact');
+const contact = document.getElementById('quote-contact') || document.getElementById('contact');
 const progress = document.getElementById('progress');
 const error = document.getElementById('error');
 const send = form.querySelector('[type=submit]');

@@ -178,7 +178,7 @@ function openCase(i) {
   const first = S.open < 0, c = C[i];
   if (!first) fly(S.open, 0);
   S.open = i;
-  $('#ask').href = 'request-a-quote.html?' + new URLSearchParams({ project: c.name });
+  $('#ask').dataset.project = c.name;
   setMenu(false); setIndex(false);
   goTo(i, true);
   fly(i, 1);
@@ -225,6 +225,11 @@ layer.addEventListener('click', e => {
   closeCase();
 });
 
+$('#ask').addEventListener('click', () => {
+  closeCase();
+  clearTimeout(snapT);
+});
+
 /* ============================================================ services prism */
 const runs = [];
 function makeRun(el, n, apply) {
@@ -254,7 +259,8 @@ function stepRuns(dt) {
     const name = $('h3', f).textContent;
     const link = document.createElement('a');
     link.className = 'btn';
-    link.href = 'request-a-quote.html?' + new URLSearchParams({ service: name });
+    link.href = '#contact';
+    link.dataset.service = name;
     link.textContent = 'Request a Quote';
     f.append(link);
     ul.insertAdjacentHTML('beforeend', '<li><button type="button"></button></li>');
