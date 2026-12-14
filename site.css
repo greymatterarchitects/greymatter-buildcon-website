@@ -236,7 +236,9 @@ button.pill:active,a.pill:active{transform:scale(.95)}
 .wheel svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .wheel button{position:absolute;left:50%;top:50%;width:88px;height:44px;margin:-22px 0 0 -44px;text-align:center;font-size:17px;font-weight:560;font-variant-numeric:tabular-nums;color:var(--mute);transform:rotate(var(--a)) translateX(calc(var(--d) * .385)) rotate(var(--up,0deg));transition:color .3s var(--ease)}
 .wheel button[aria-current=true]{color:var(--fg);font-weight:780;font-size:22px}
-.jny h2{grid-column:2;grid-row:1;align-self:end;margin-bottom:clamp(16px,4vh,44px)}
+.journey-heading{grid-column:2;grid-row:1;align-self:end;margin-bottom:clamp(12px,3vh,32px)}
+.journey-heading a{display:inline-block;margin-top:6px;font-size:14px}
+.journey-caption a{text-decoration:underline;text-underline-offset:.2em}
 .eras{grid-column:2;grid-row:2;min-width:0;height:clamp(280px,45vh,380px);border-top:1px solid var(--line)}
 .eras>li{padding-top:16px;width:100%}
 .eras>li>b{display:block;font-size:clamp(46px,6.5vw,96px);font-weight:780;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}
@@ -252,7 +254,7 @@ button.pill:active,a.pill:active{transform:scale(.95)}
 .journey-caption p{font-size:11px;color:#ececea}
 @media(max-width:850px){
   .jny .hold{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;gap:12px}
-  .jny h2{grid-column:1;margin:0}
+  .journey-heading{grid-column:1;margin:0}
   .dial{--d:min(72vw,31svh);--up:-90deg;grid-row:2}
   .wheel button{font-size:13px;width:56px;margin-left:-28px}
   .wheel button[aria-current=true]{font-size:16px}

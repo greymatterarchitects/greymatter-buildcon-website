@@ -1,0 +1,27 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#eeebe4;color:#202923;font:1rem/1.5 system-ui,sans-serif}
+.header{display:flex;justify-content:space-between;gap:1rem;padding:1rem clamp(1.25rem,5vw,5rem);background:#202923;color:#fff}
+a{color:inherit;text-underline-offset:.22em}
+.header a:first-child{font-weight:700;text-decoration:none}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:96rem;margin:auto;min-height:calc(100svh - 56px)}
+.intro{display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(1.5rem,5vw,5rem);min-height:340px;color:white;background:linear-gradient(0deg,rgba(16,25,21,.94),rgba(16,25,21,.06) 90%),url('assets/project-vault-BfwCwQ7A.jpg') center/cover}
+.intro h1{margin:.15em 0;font-size:clamp(2.8rem,6.3vw,6.5rem);letter-spacing:-.06em;line-height:.98}
+.intro p{max-width:37ch;margin:.9rem 0 0}
+.location,.steps{font-size:.82rem;font-weight:650;letter-spacing:.04em}
+.panel{padding:clamp(1.25rem,4vw,3.5rem);background:#faf8f3}
+.panel h2{margin:.3rem 0 1.25rem;font-size:clamp(1.6rem,3vw,2.5rem);letter-spacing:-.04em}
+.steps{margin:0;color:#454e44}
+label{display:block;margin-bottom:.9rem;font-weight:600}
+small{margin-left:.4rem;font-size:.8rem;font-weight:400}
+input,select,textarea{display:block;width:100%;padding:.65rem .75rem;margin-top:.3rem;background:#fff;color:#202923;border:1px solid #827f75;border-radius:.35rem;font:inherit;font-weight:400}
+textarea{resize:vertical}
+button{border:1px solid #234334;border-radius:.35rem;background:#234334;color:white;padding:.7rem 1.1rem;font:inherit;font-weight:650;cursor:pointer}
+button:disabled{opacity:.65;cursor:wait}
+.back{background:transparent;color:#234334}
+.actions{display:flex;flex-wrap:wrap;gap:.65rem}
+.consent{display:flex;align-items:flex-start;gap:.65rem;font-size:.9rem;font-weight:400}
+.consent input{width:auto;margin-top:.33rem}
+#error{color:#9f2719}
+:focus-visible{outline:3px solid #96662f;outline-offset:3px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.intro{min-height:280px}.panel{padding-bottom:2.5rem}}
