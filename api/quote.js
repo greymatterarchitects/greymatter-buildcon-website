@@ -64,7 +64,7 @@ export default async function handler(req, res) {
     });
   } catch (error) {
     console.error('Quote storage failed', error.name);
-    return res.status(503).json({ error: 'We couldn't save your enquiry. Please try again in a moment.' });
+    return res.status(503).json({ error: 'We could not save your enquiry. Please try again in a moment.' });
   }
 
   return res.status(201).json({ reference });
