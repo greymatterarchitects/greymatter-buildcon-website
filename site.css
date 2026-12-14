@@ -106,8 +106,10 @@ button.pill:active,a.pill:active{transform:scale(.95)}
 
 .intro,.cap,.meter{transition:opacity .35s var(--ease),transform .6s var(--ease),visibility 0s}
 .intro{position:absolute;left:var(--gut);bottom:clamp(28px,7vh,72px);width:min(700px,50vw);z-index:2;pointer-events:none}
-.intro>*{animation:vx-in 1s var(--ease) .3s backwards}
-.intro>:nth-child(2){animation-delay:.38s}.intro>:nth-child(3){animation-delay:.46s}.intro>:nth-child(4){animation-delay:.54s}
+/* A lightweight studio mark covers the opening until the visitor starts the 3D tour. */
+.is-intro .stage::before{content:"";position:absolute;pointer-events:none;right:16%;top:50%;width:min(24vw,290px);aspect-ratio:196/324;transform:translateY(-50%);background:var(--fg);opacity:.16;mask:url(assets/mark-mask.png) center/contain no-repeat;transition:opacity .25s}
+.has-scene .stage::before{opacity:0}
+@media(max-width:760px){.is-intro .stage::before{width:min(24vw,135px);right:9%;top:29%}}
 .est{font-size:15px;font-weight:560;margin-bottom:16px}
 .intro h1{font-weight:780;font-stretch:88%;font-size:clamp(36px,min(5vw,8.6vh),76px);line-height:1;letter-spacing:-.04em;text-wrap:balance}
 .lede{font-size:clamp(16px,1.3vw,19px);line-height:1.5;color:var(--soft);max-width:44ch;margin-top:20px}

@@ -3,7 +3,6 @@
    from the logo; the crystal then travels to every .gem-slot further down the page. */
 import { $, $$, pad, clamp, mix, sstep, damp, mod, inOutCubic, outQuart, outCubic, mqReduce, mqMobile, isNight, smooth } from './lib.js';
 import { loadArt } from './art.js';
-import { initScene } from './scene.js';
 
 const root = document.documentElement;
 const EMAIL = 'greymatterarchitects@gmail.com';
@@ -24,7 +23,7 @@ const cap = $('.cap'), meter = $('.meter'), barFill = $('.bar i'), intro = $('.i
 const follow = $('.follow'), layer = $('.case'), slot = $('.slot'), panel = $('.panel');
 const index = $('#index'), menu = $('#menu'), btnIndex = $('#btn-index'), btnMenu = $('#btn-menu'), btnTheme = $('.theme');
 
-// Positions run from -1 (the opening statement) through 0.LAST (one per project).
+// Positions run from −1 (the opening statement) through 0…LAST (one per project).
 const S = {
   target: -1, disp: -1, v: 0, warp: 0, spin: 0, time: 0, openAmt: 0, exit: 0, scroll: 0, light: isNight() ? 0 : 1,
   px: 0, py: 0, lookX: 0, lookY: 0, cx: 0, cy: 0, fx: 0, fy: 0,
@@ -37,7 +36,7 @@ let gl = null, glFailed = false;
 const roll = $('.roll > div'), metaStack = $('.meta'), nameStack = $('.names'), ticks = $('.ticks');
 C.forEach((c, i) => {
   roll.insertAdjacentHTML('beforeend', `<span>${pad(i + 1)}</span>`);
-  metaStack.insertAdjacentHTML('beforeend', `<p>${c.type} � ${c.status} � ${c.year}</p>`);
+  metaStack.insertAdjacentHTML('beforeend', `<p>${c.type} · ${c.status} · ${c.year}</p>`);
   nameStack.insertAdjacentHTML('beforeend', `<h2 style="--c:${c.color}"><i></i>${c.name}</h2>`);
   ticks.insertAdjacentHTML('beforeend', `<button class="tick" type="button" style="--c:${c.color}" aria-label="${c.name}"><span aria-hidden="true">${c.name}</span></button>`);
   const li = list.children[i];
@@ -448,21 +447,40 @@ S.settled = Math.round(S.target);
 S.scroll = scrollY;
 setCurrent(S.settled);
 
-initScene({ S, C, cards, host, slotRect })
-  .then(g => { gl = g; }, err => { console.warn('WebGL unavailable, showing the flat strip.', err); initFlat(); })
-  .finally(() => {
-    onScroll();
-    S.settled = Math.round(S.target);
-    S.disp = S.target - (gl && !mqReduce.matches && S.exit < 1 ? 6.5 : 0); // the projects fly out of the crystal
-    let w = innerWidth, h = pin.offsetHeight;
-    new ResizeObserver(() => {
-      gl?.resize();
-      const changed = w !== innerWidth || h !== pin.offsetHeight;
-      w = innerWidth; h = pin.offsetHeight;
-      // the runway is measured in svh: keep the same project in front when the window changes
-      if (changed && S.exit === 0 && !S.down) goTo(S.settled, true);
-      if (raf) gl?.render(.0001);
-    }).observe(host);
-    document.addEventListener('visibilitychange', sync);
-    sync();
-  });
+let sceneStarted = false;
+const sceneInput = new AbortController();
+function startScene() {
+  if (sceneStarted) return;
+  sceneStarted = true;
+  sceneInput.abort();
+  import('./scene.js')
+    .then(({ initScene }) => initScene({ S, C, cards, host, slotRect }))
+    .then(scene => { gl = scene; }, error => {
+      console.warn('WebGL unavailable, showing the flat strip.', error);
+      initFlat();
+    })
+    .finally(() => {
+      pin.classList.add('has-scene');
+      onScroll();
+      S.settled = Math.round(S.target);
+      S.disp = S.target - (gl && !mqReduce.matches && S.exit < 1 && S.open < 0 ? 6.5 : 0);
+      sync();
+    });
+}
+
+const triggerOptions = { passive: true, signal: sceneInput.signal };
+for (const event of ['wheel', 'touchstart', 'keydown']) {
+  window.addEventListener(event, startScene, triggerOptions);
+}
+for (const target of [stage, $('#see'), btnIndex, $('.svc-list'), $('.wheel')]) {
+  target.addEventListener('pointerdown', startScene, triggerOptions);
+}
+let width = innerWidth, height = pin.offsetHeight;
+new ResizeObserver(() => {
+  gl?.resize();
+  const changed = width !== innerWidth || height !== pin.offsetHeight;
+  width = innerWidth; height = pin.offsetHeight;
+  if (changed && S.exit === 0 && !S.down) goTo(S.settled, true);
+  if (raf) gl?.render(.0001);
+}).observe(host);
+document.addEventListener('visibilitychange', () => { if (sceneStarted) sync(); });
