@@ -33,7 +33,7 @@
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" href="fonts/encode-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="vendor/three.module.min.js">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=journey-grid">
 <script>
 (function(d){var t='day';try{t=localStorage.getItem('gm-theme')==='night'?'night':'day'}catch(e){}
 d.documentElement.dataset.theme=t;d.documentElement.classList.add('js');
@@ -156,12 +156,12 @@ d.querySelector('meta[name=theme-color]').content=t==='night'?'#14181b':'#d3d8d9
       <ul class="svc-list"></ul>
     </div>
     <div class="scene"><div class="prism">
-      <article class="face" style="--c:#8c4636;--k:#fff3ee"><h3>Architecture &amp; Design</h3><p>Conceptual planning and architectural development for institutional, commercial and residential projects rooted in context, climate and craft.</p></article>
-      <article class="face" style="--c:#465158;--k:#f0f4f5"><h3>Civil Construction</h3><p>End-to-end execution of residential, commercial, institutional and infrastructure projects, delivered with engineering discipline.</p></article>
-      <article class="face" style="--c:#c18f5d;--k:#1a130b"><h3>Pre-Engineered Buildings</h3><p>Design and construction of industrial structures and large-span buildings using modern PEB systems and high-grade steel.</p></article>
-      <article class="face" style="--c:#23586e;--k:#eaf6fa"><h3>Project Management Consultancy</h3><p>Planning, cost control, scheduling and supervision, orchestrated to deliver projects on budget and on time.</p></article>
-      <article class="face" style="--c:#e0d3b6;--k:#1d180c"><h3>Interior Design &amp; Execution</h3><p>End-to-end interiors combining functionality, aesthetics and modern design principles for offices, hospitality and homes.</p></article>
-      <article class="face" style="--c:#3f5f4d;--k:#eff7f1"><h3>Master Planning</h3><p>Strategic planning for sustainable urban, institutional and landscape ecosystems, designed for resilience and growth.</p></article>
+      <article class="face" style="--c:#8c4636;--k:#fff3ee;--photo:url('assets/service-architecture.jpg')"><h3>Architecture &amp; Design</h3><p>Conceptual planning and architectural development for institutional, commercial and residential projects rooted in context, climate and craft.</p></article>
+      <article class="face" style="--c:#465158;--k:#f0f4f5;--photo:url('assets/service-construction.jpg')"><h3>Civil Construction</h3><p>End-to-end execution of residential, commercial, institutional and infrastructure projects, delivered with engineering discipline.</p></article>
+      <article class="face" style="--c:#c18f5d;--k:#1a130b;--photo:url('assets/service-steel.jpg')"><h3>Pre-Engineered Buildings</h3><p>Design and construction of industrial structures and large-span buildings using modern PEB systems and high-grade steel.</p></article>
+      <article class="face" style="--c:#23586e;--k:#eaf6fa;--photo:url('assets/service-management.jpg')"><h3>Project Management Consultancy</h3><p>Planning, cost control, scheduling and supervision, orchestrated to deliver projects on budget and on time.</p></article>
+      <article class="face" style="--c:#e0d3b6;--k:#1d180c;--photo:url('assets/service-interiors.jpg')"><h3>Interior Design &amp; Execution</h3><p>End-to-end interiors combining functionality, aesthetics and modern design principles for offices, hospitality and homes.</p></article>
+      <article class="face" style="--c:#3f5f4d;--k:#eff7f1;--photo:url('assets/service-planning.jpg')"><h3>Master Planning</h3><p>Strategic planning for sustainable urban, institutional and landscape ecosystems, designed for resilience and growth.</p></article>
     </div></div>
   </div>
 </section>
@@ -172,13 +172,111 @@ d.querySelector('meta[name=theme-color]').content=t==='night'?'#14181b':'#d3d8d9
     <h2 id="h-jny" class="big">A decade of building.</h2>
     <div class="dial"><div class="gem-slot" aria-hidden="true"></div><div class="wheel"></div></div>
     <ol class="stack eras">
-      <li><b>2016</b><h3>Foundation</h3><p>Greymatter Buildcon LLP founded in Hyderabad with a focus on intelligent, purposeful infrastructure.</p></li>
-      <li><b>2018</b><h3>First institutional wins</h3><p>Early architectural and PMC engagements set the standard for engineering precision.</p></li>
-      <li><b>2020</b><h3>Hospitality footprint</h3><p>Nandana Conventions completes in Vijayawada, expanding the practice into civic gathering spaces.</p></li>
-      <li><b>2022</b><h3>Campus architecture</h3><p>Tribal Engineering College, Kurupam, a landmark institutional project, is completed.</p></li>
-      <li><b>2024</b><h3>Civic monuments</h3><p>High Court of Telangana proposal; Vault Brewery delivered; Puzhal Lakefront infrastructure underway.</p></li>
-      <li><b>2025</b><h3>Scale and tech</h3><p>ALS Conventions, Waisl Office, Amaragiri Eco Resort and Mucherla Zoo Park in active development.</p></li>
-      <li><b>2026</b><h3>Next horizon</h3><p>Expanding nationally: sustainable infrastructure, urban transformation and institutional growth.</p></li>
+      <li><b>2016</b><h3>Foundation</h3>
+        <p class="era-note">Greymatter Buildcon LLP was founded in Hyderabad.</p>
+      </li>
+      <li><b>2018</b><h3>First institutional wins</h3>
+        <p class="era-note">Early architectural and project management engagements.</p>
+      </li>
+      <li><b>2020</b><h3>Hospitality footprint</h3>
+        <ul class="journey-projects" aria-label="Projects from 2020">
+          <li>
+            <img src="assets/project-nandana-CMWnLw_p.jpg" alt="" loading="lazy" decoding="async">
+            <div class="journey-caption">
+              <p>Completed &middot; 2020</p>
+              <h3>Nandana Conventions</h3>
+              <p>Vijayawada</p>
+            </div>
+          </li>
+        </ul>
+      </li>
+      <li><b>2022</b><h3>Campus architecture</h3>
+        <ul class="journey-projects" aria-label="Projects from 2022">
+          <li>
+            <img src="assets/project-tec-kurupam-CdKqopYB.jpg" alt="" loading="lazy" decoding="async">
+            <div class="journey-caption">
+              <p>Completed &middot; 2022</p>
+              <h3>Tribal Engineering College</h3>
+              <p>Kurupam, Andhra Pradesh</p>
+            </div>
+          </li>
+        </ul>
+      </li>
+      <li><b>2024</b><h3>Civic and hospitality projects</h3>
+        <ul class="journey-projects" aria-label="Projects from 2024">
+          <li>
+            <img src="assets/project-vault-BfwCwQ7A.jpg" alt="" loading="lazy" decoding="async">
+            <div class="journey-caption">
+              <p>Completed &middot; 2024</p>
+              <h3>Vault Brewery</h3>
+              <p>Vijayawada &amp; Hyderabad</p>
+            </div>
+          </li>
+          <li>
+            <img src="assets/project-high-court-B9oUjzRV.jpg" alt="" loading="lazy" decoding="async">
+            <div class="journey-caption">
+              <p>Proposed &middot; 2024</p>
+              <h3>High Court of Telangana</h3>
+              <p>Hyderabad</p>
+            </div>
+          </li>
+          <li>
+            <img src="assets/project-puzhal-walkway-uB35BlGi.jpg" alt="" loading="lazy" decoding="async">
+            <div class="journey-caption">
+              <p>Ongoing &middot; 2024</p>
+              <h3>Puzhal Lakefront Development</h3>
+              <p>Chennai, Tamil Nadu</p>
+            </div>
+          </li>
+        </ul>
+      </li>
+      <li><b>2025</b><h3>Hospitality, landscape and workplaces</h3>
+        <ul class="journey-projects" aria-label="Projects from 2025">
+          <li>
+            <img src="assets/project-mucherla-4BMMjKTf.jpg" alt="" loading="lazy" decoding="async">
+            <div class="journey-caption">
+              <p>Proposed &middot; 2025</p>
+              <h3>Mucherla Zoo Park</h3>
+              <p>Hyderabad</p>
+            </div>
+          </li>
+          <li>
+            <img src="assets/project-mucherla-night-BUSY79Gt.jpg" alt="" loading="lazy" decoding="async">
+            <div class="journey-caption">
+              <p>Proposed &middot; 2025</p>
+              <h3>Mucherla Night Gardens</h3>
+              <p>Hyderabad</p>
+            </div>
+          </li>
+          <li>
+            <img src="assets/project-als-convention-DzS1GZsX.jpg" alt="" loading="lazy" decoding="async">
+            <div class="journey-caption">
+              <p>Ongoing &middot; 2025</p>
+              <h3>ALS Convention Centre</h3>
+              <p>Vijayawada</p>
+            </div>
+          </li>
+          <li>
+            <img src="assets/project-waisl-Ca5zR9uL.jpg" alt="" loading="lazy" decoding="async">
+            <div class="journey-caption">
+              <p>Ongoing &middot; 2025</p>
+              <h3>Waisl Office, GMR Arena</h3>
+              <p>Hyderabad</p>
+            </div>
+          </li>
+          <li>
+            <img src="assets/project-amaragiri-B1JCvj56.jpg" alt="" loading="lazy" decoding="async">
+            <div class="journey-caption">
+              <p>Ongoing &middot; 2025</p>
+              <h3>Amaragiri Eco Resort</h3>
+              <p>Andhra Pradesh</p>
+            </div>
+          </li>
+        </ul>
+      </li>
+      <li><b>2026</b><h3>Next horizon</h3>
+        <p class="era-note">The studio is expanding its work in sustainable infrastructure and institutional development.</p>
+      </li>
     </ol>
   </div>
 </section>
@@ -188,8 +286,8 @@ d.querySelector('meta[name=theme-color]').content=t==='night'?'#14181b':'#d3d8d9
   <h2 id="h-team" class="big rise">The people behind the practice.</h2>
   <ul class="people">
     <li class="swing"><img src="assets/portrait-vijay.jpg" alt="Portrait of Vijay Aditya Prabhala" width="672" height="840" loading="lazy"><h3>Vijay Aditya Prabhala</h3><p>Managing Partner</p><a href="mailto:vijayadityaprabhala@gmail.com">vijayadityaprabhala<wbr>@gmail.com</a></li>
-    <li class="swing"><img src="assets/portrait-abhishek.jpg" alt="Portrait of Abhishek Marrapu" width="556" height="695" loading="lazy"><h3>Abhishek Marrapu</h3><p>Partner, Design Head</p><a href="mailto:abhishek.greymatter@gmail.com">abhishek.greymatter<wbr>@gmail.com</a></li>
-    <li class="swing"><img src="assets/portrait-ravi.jpg" alt="Portrait of Ravi Teja" width="560" height="700" loading="lazy"><h3>Ravi Teja</h3><p>Head, Interiors</p><a href="mailto:ravitejasrirama@gmail.com">ravitejasrirama<wbr>@gmail.com</a></li>
+    <li class="swing"><img src="assets/portrait-ravi.jpg" alt="Portrait of Abhishek Marrapu" width="560" height="700" loading="lazy"><h3>Abhishek Marrapu</h3><p>Partner, Design Head</p><a href="mailto:abhishek.greymatter@gmail.com">abhishek.greymatter<wbr>@gmail.com</a></li>
+    <li class="swing"><img src="assets/portrait-abhishek.jpg" alt="Portrait of Ravi Teja" width="556" height="695" loading="lazy"><h3>Ravi Teja</h3><p>Head, Interiors</p><a href="mailto:ravitejasrirama@gmail.com">ravitejasrirama<wbr>@gmail.com</a></li>
     <li class="swing"><img src="assets/portrait-giridhar.jpg" alt="Portrait of Giridhar" width="558" height="698" loading="lazy"><h3>Giridhar</h3><p>Project Head</p><a href="mailto:giridhark27@gmail.com">giridhark27<wbr>@gmail.com</a></li>
   </ul>
 </section>
@@ -243,6 +341,6 @@ d.querySelector('meta[name=theme-color]').content=t==='night'?'#14181b':'#d3d8d9
 </footer>
 
 <div class="follow" aria-hidden="true"><div><i></i><span></span><em>View</em></div></div>
-<script type="module" src="js/site.js"></script>
+<script type="module" src="js/site.js?v=journey-timeline"></script>
 </body>
 </html>

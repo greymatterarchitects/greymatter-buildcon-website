@@ -263,7 +263,7 @@ form.addEventListener('submit', e => {
   location.href = url;
 });
 
-/* ============================================================ services prism + journey dial */
+/* ============================================================ services prism */
 const runs = [];
 function makeRun(el, n, apply) {
   const go = i => window.scrollTo({ top: el.offsetTop + i / (n - 1) * (el.offsetHeight - innerHeight), behavior: smooth() });
@@ -297,25 +297,32 @@ function stepRuns(dt) {
     b.textContent = name; b.addEventListener('click', () => go(i));
   });
 }
-{ // journey: a dial that turns around the crystal
-  const el = $('.jny'), wheel = $('.wheel'), eras = $('.eras'), n = eras.children.length, step = 360 / n;
+{ // journey dial
+  const el = $('.jny'), wheel = $('.wheel'), eras = $('.eras');
+  const slides = [...eras.children], step = 360 / slides.length;
   let lines = '', base = 0;
-  for (let i = 0; i < n * 12; i++) {
-    const a = i / (n * 12) * Math.PI * 2, major = i % 12 === 0, r0 = major ? 452 : 478, c = Math.cos(a), s = Math.sin(a);
-    lines += `<line x1="${500 + c * r0}" y1="${500 + s * r0}" x2="${500 + c * 498}" y2="${500 + s * 498}" stroke-width="${major ? 5 : 1.5}" opacity="${major ? 1 : .5}"/>`;
+  for (let i = 0; i < 72; i++) {
+    const angle = i * Math.PI / 36, major = i % 12 === 0, radius = major ? 452 : 478;
+    const x = Math.cos(angle), y = Math.sin(angle);
+    lines += `<line x1="${500 + x * radius}" y1="${500 + y * radius}" x2="${500 + x * 498}" y2="${500 + y * 498}" stroke-width="${major ? 2 : 1}" opacity="${major ? 1 : .5}"/>`;
   }
   wheel.innerHTML = `<svg viewBox="0 0 1000 1000" fill="none" stroke="currentColor" aria-hidden="true">${lines}<circle cx="500" cy="500" r="318" stroke-width="1.5" opacity=".35"/></svg>`;
-  const go = makeRun(el, n, (pos, change) => {
+  const go = makeRun(el, slides.length, (pos, change) => {
     wheel.style.transform = `rotate(${(base - pos * step).toFixed(3)}deg)`;
-    if (change >= 0) { setAria($$('button', wheel), change); setStack(eras, change); }
+    if (change >= 0) {
+      setAria($$('button', wheel), change);
+      setStack(eras, change);
+      slides.forEach((slide, index) => { slide.inert = index !== change; });
+    }
   });
-  [...eras.children].forEach((li, i) => {
-    wheel.insertAdjacentHTML('beforeend', `<button type="button" style="--a:${i * step}deg">${$('b', li).textContent}</button>`);
-    wheel.lastElementChild.addEventListener('click', () => go(i));
+  slides.forEach((slide, index) => {
+    const year = $('b', slide).textContent;
+    wheel.insertAdjacentHTML('beforeend', `<button type="button" style="--a:${index * step}deg">${year}</button>`);
+    wheel.lastElementChild.addEventListener('click', () => go(index));
   });
-  // on tall screens the current year sits at the bottom of the dial instead of the right
   const measure = () => { base = parseFloat(getComputedStyle(wheel).getPropertyValue('--up')) ? 90 : 0; };
-  measure(); addEventListener('resize', measure);
+  measure();
+  addEventListener('resize', measure);
 }
 runs.forEach(r => r.apply(0, 0));
 
