@@ -66,7 +66,15 @@ form.addEventListener('submit', async (event) => {
     });
     const result = await response.json();
     if (!response.ok || !result.reference) {
-      error.textContent = result.error || 'The request could not be saved. Please try again.';
+      const field = result.field && form.elements.namedItem(result.field);
+      if (field && brief.contains(field)) showContact(false);
+      const message = result.error || 'The request could not be saved. Please try again.';
+      if (field) {
+        field.setCustomValidity(message);
+        field.addEventListener('input', () => field.setCustomValidity(''), { once: true });
+        field.reportValidity();
+      }
+      error.textContent = message;
       return;
     }
     form.reset();
